@@ -1,7 +1,22 @@
+# 起動と終了
+コマンドモードとBasicモードがあります。起動直後はコマンドモードになっており、以下のように入力することでBasicモードへ遷移します。
+```
+ basic(enter)
+ 
+ SKBasic for STM32/Mbed5 v0.9
+ READY
+ >
+```
+Basicモードでexit命令を実行するとSKコマンドモードへ戻ります。
+```
+ > exit(enter)
+ OK
+```
+
 # ダイレクトコマンド
 ## list 
 プログラムリストの表示
-``
+```
  >list(enter)
  
  110 '  Test of KLBasic functions and operators
@@ -14,7 +29,7 @@
  .
  .
  .
-``
+```
 ## list vars
 使用中のプログラム変数の表示
 ``
