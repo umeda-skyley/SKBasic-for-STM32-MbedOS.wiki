@@ -1,35 +1,5 @@
-#contents
-*はじめに [#q895e3ff]
-「SKBasic」は、8bit, 16bitマイコンでの動作が可能な省リソース設計の組み込みBasicインタプリタです。今回は、これを無線プロトコルスタックと結合して、「インタプリタ内蔵無線モジュール」を実現しました。
-
-従来の無線モジュール製品では、外部のMCUからUARTやSPIといったインターフェイスを介して、無線通信を制御する必要がありました。SKBasicを組み込むことで、無線モジュール内部でBasicプログラムが実行可能になり、制御用の外部MCUが必要なくなります。~
-~
-またSKBasicはインタプリタなので、プログラムを変更するたびにフラッシュにオブジェクトを書き直す必要はありません。UARTのテキストインターフェイスを使って、内蔵MCU上で簡単にプログラムを作成、実行、変更できます。さらに簡易ファイルシステムも装備しており、コードの保存やロード、自動実行が可能です。~
-~
-これまでは、操作を待つだけの受動的な動きしかできなかった無線モジュールですが、「SKBasic」の登場で、ようやく、スタンドアロンでの自律的な動作という自由を手にいれました。
-
-
-*起動と終了 [#q895e3ff]
-SKコマンドモードとSKBasicモードがあります。起動直後はSKコマンドモードになっており、以下のように入力することでSKBasicモードへ遷移します。
-
- SKBASIC(enter)
- 
- SKBasic v0.9
- READY
- >
-
-SKBasicモードでexit命令を実行するとSKコマンドモードへ戻ります。
-
- > exit(enter)
- OK
-
-*ダイレクトコマンド [#gacb006d]
-SKBasicモードのプロンプトから実行可能な命令をダイレクトコマンドと言います。主にBasicプログラムに対する表示、実行、保存などの命令があります。~
-また既存のSKコマンドは従来の書式のまま実行が可能です。~
-コマンドは大文字・小文字の区別がありません。~
-コマンドサンプル中の"(enter)"はEnterキーの押下を表します。
-
-**list [#bbc5e156]
+# ダイレクトコマンド
+## list 
 プログラムリストの表示
  >list(enter)
  
@@ -43,7 +13,7 @@ SKBasicモードのプロンプトから実行可能な命令をダイレクト�
  .
  .
  .
-***list vars [#d441705d]
+## list vars
 使用中のプログラム変数の表示
  >list vars(enter)
  
@@ -52,7 +22,7 @@ SKBasicモードのプロンプトから実行可能な命令をダイレクト�
  x
  
  >
-***list ports [#c841e60d]
+## list ports 
 全組み込み変数の表示
  >list ports(enter)
  
@@ -71,9 +41,9 @@ SKBasicモードのプロンプトから実行可能な命令をダイレクト�
  
  
  >
-**run [#ae038c69]
+## run
 プログラムの実行
-**new [#d4a26ef4]
+## new
 プログラムの消去
  >new(enter)
  
@@ -81,9 +51,9 @@ SKBasicモードのプロンプトから実行可能な命令をダイレクト�
  
  Program erased.
  >
-**cont [#k68287fc]
+## cont [#k68287fc]
 STOP文で中断されたプログラムを再開します。
-**clear [#l29268c1]
+## clear [#l29268c1]
 変数の内容を消去します。
  >list vars(enter)
  
@@ -124,7 +94,7 @@ STOP文で中断されたプログラムを再開します。
  
  READY
  >
-**free [#z0063ca7]
+## free [#z0063ca7]
 空きメモリの表示
  >free(enter)
  
@@ -133,23 +103,23 @@ STOP文で中断されたプログラムを再開します。
  Dynamic memory pool (arrays): 1000 bytes free
  
  >
-**load [#gc6cf37f]
+## load [#gc6cf37f]
 flashディスクに保存されているプログラムの読み込み
  >load label_test1.bas(enter)
  
  >
 
-**save [#fe59b29c]
+## save [#fe59b29c]
 flashディスクにプログラムを保存します
 ファイル名をautorun.basで保存した場合、次回SKBasic起動時に自動的に実行します。
  >save SKBasicTest.bas(enter)
  >save autorun.bas(enter)
-**delete [#kba91d17]
+## delete [#kba91d17]
 flashディスクに保存されているプログラムの削除
  >delete autorun.bas(enter)
-**format [#hcee3a8a]
+## format [#hcee3a8a]
 flashディスクの消去
-**files [#e2a27aeb]
+## files [#e2a27aeb]
 flashディスクに保存されているプログラムの表示
  >files(enter)
  
@@ -166,7 +136,7 @@ flashディスクに保存されているプログラムの表示
  95232 bytes available.
  >
 
-**SKコマンド　[#t2a8baf5]
+## SKコマンド　[#t2a8baf5]
 既存のSKコマンドは従来の書式そのままで入力を受け付けます。
 
  >SKINFO(enter)
@@ -176,7 +146,7 @@ flashディスクに保存されているプログラムの表示
 *プログラムコマンド [#necc0a29]
 Basicプログラム中で実行可能な命令をプログラムコマンドと呼びます。
 
-**data [#k552cd93]
+## data [#k552cd93]
 プログラム中に数値データを列挙します。~
 後述のread文で読み込みます。
  10 data 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
@@ -186,36 +156,36 @@ Basicプログラム中で実行可能な命令をプログラムコマンドと
  50 read second
  60 print "second =";second
 
-**read [#fe2d9b3f]
+## read [#fe2d9b3f]
 data文で列挙したデータを変数に読み込みます。~
 読み込み前に必ずrestoreする必要があります。
 
-**restore [#j69b83c2]
+## restore [#j69b83c2]
 data文で列挙したデータの読み込み位置を先頭にセットします。~
 restore文実行後は必ずdata文の先頭から読み込むのでプログラム中に何回でも再読み込みが可能です。
 
-**label [#f2c68480]
+## label [#f2c68480]
 行番号にラベルを付与します。GOTO文やGOSUB文の参照先に指定出来ます。
 
  100 label "jump_to"
 
-**goto [#x7e68e93]
+## goto [#x7e68e93]
 プログラムの実行位置を指定された行番号・またはラベル名に変更します。
 
  10 goto 100
  10 goto "jump_to"
 
-**gosub [#r3a04f60]
+## gosub [#r3a04f60]
 プログラムの現在の実行位置をスタックに置いた上で実行位置を指定された行番号・またはラベル名に変更します。(サブルーチンコール)~
 
  10 gosub 9000
 
-**return [#p52d21fa]
+## return [#p52d21fa]
 サブルーチンから戻ります。
 
  9000 return
 
-**if then else [#rb2389c3]
+## if then else [#rb2389c3]
 条件分岐をします。
 
 :if 条件式 then 行番号 else 行番号|
@@ -235,7 +205,7 @@ restore文実行後は必ずdata文の先頭から読み込むのでプログラ
  num 8  is even
  num 10  is even
 
-**input [#tbda8f32]
+## input [#tbda8f32]
 コンソールから数値を入力し変数に格納します。
 
  >input a(enter)
@@ -250,17 +220,17 @@ restore文実行後は必ずdata文の先頭から読み込むのでプログラ
  >
 
 
-**print [#s8ac59b0]
+## print [#s8ac59b0]
 文字列や変数値をコンソールに出力します。セミコロン(;)を使用する事により連結出力が可能です。
 
  print "a = ";a
 
-**? [#idcb4a30]
+## ? [#idcb4a30]
 printの省略形です
 
  ? "a =";a
 
-**for next [#s8fb626f]
+## for next [#s8fb626f]
 開始値から終了値まで繰り返します。~
 next文の変数は省略出来ません。
 
@@ -270,20 +240,20 @@ next文の変数は省略出来ません。
  40 next i
  50 print "sum = ";sum
 
-**stop [#i6d56a49]
+## stop [#i6d56a49]
 実行中のプログラムを中断します。CONTコマンドにより再開します。
-**end [#m201d88e]
+## end [#m201d88e]
 プログラムの終了を宣言します。
-**rem [#p675dde7]
+## rem [#p675dde7]
 プログラム中にコメントを記述します。プログラムの実行に何の影響も与えません。
-**' [#c34c0421]
+## ' [#c34c0421]
 remの省略形です。
  10 'test1
  20 for i = 1 to 10
  30   sum = sum + i
  40 next i
  50 print "sum = ";sum
-**dim [#k35873de]
+## dim [#k35873de]
 数値変数の配列を宣言します。
 
  10 dim attr(10)
@@ -291,9 +261,9 @@ remの省略形です。
  30   attr(i)=i
  40 next i
 
-**tron [#u9ba3885]
+## tron [#u9ba3885]
 現在実行しているプログラムの行番号を逐一表示します。
-**troff [#rb1a9c63]
+## troff [#rb1a9c63]
 プログラムの行番号表示を停止します。
  >list
  
@@ -308,7 +278,7 @@ remの省略形です。
  [20] [30] [40] [30] [40] [30] [40] [30] [40] [30] [40] [30] [40] [30] [40] [30] [40] [30] [40] [30] [40] [50]
  
  >
-**while endwh [#h047c9bd]
+## while endwh [#h047c9bd]
 条件式が偽になるまで繰り返します。
 
  >list
@@ -330,7 +300,7 @@ remの省略形です。
  
  >
 
-**wait [#h36d2042]
+## wait [#h36d2042]
 指定した時間だけプログラムの実行を待機します（単位はミリ秒で精度は10ミリ秒）。~
 待機時間中もプロトコルは動作を継続していますので、途中でデータを受信した場合はRXDATAハンドラが呼ばれます。~
 
@@ -343,7 +313,7 @@ remの省略形です。
  9020 count = count + 1
  9030 return
 
-**sleep [#z0476378]
+## sleep [#z0476378]
 指定時間のスリープをします（単位は秒）~
 スリープ中はプロトコルも動作が停止し、送受信は行われなくなります。~
 
@@ -351,10 +321,10 @@ remの省略形です。
  20 sleep 10
  30 print "wake"
 
-**strcat [#wfc99739]
+## strcat [#wfc99739]
 文字列の連結をします
 
-**strind [#g8977be0]
+## strind [#g8977be0]
 文字列の指定バイト目の値を設定します。
 
  >a$="abcdefghijklmn"
@@ -369,17 +339,17 @@ remの省略形です。
  READY
  >
 
-**on gosub [#m4944068]
+## on gosub [#m4944068]
 割り込みサブルーチンを指定します。~
 現在2つの識別子をサポートしています。
 
-***on rxdata gosub [#r98f69b0]
+## *on rxdata gosub [#r98f69b0]
 データ受信割り込みのサブルーチンを指定します。
 
-***on ack gosub [#v9533123]
+## *on ack gosub [#v9533123]
 ACK受信割り込みのサブルーチンを指定します。
 
-**SKSEND [#rade4fd4]
+## SKSEND [#rade4fd4]
 
 :SKSEND|
 :  <ACK>|1=送信相手からのAckを要求します。~
@@ -393,10 +363,10 @@ $3e8(=1000)以上の値が指定可能
  100 msgid = SKSEND 1 1001 3 "abc"
  100 SKSEND 1 1001 "abc"
 
-**SKBC [#r687141e]
+## SKBC [#r687141e]
 
 :SKBC|
-:  <RADIUS>|ブロードキャストの最大転送ホップ数(0 - 15)
+:  <RADIUS>|フ?ロート?キャストの最大転送ホッフ?数(0 - 15)
 :  <SELECTOR>|セレクタ番号~
 $3e8(=1000)以上の値が指定可能
 :  <DATALEN>|送信データ長(省略可能)
@@ -405,7 +375,7 @@ $3e8(=1000)以上の値が指定可能
  100 msgid = SKBC 2 1001 3 "abc"
  100 SKBC 2 1001 "abc"
 
-**SKFLASH [#g8ec157c]
+## SKFLASH [#g8ec157c]
 
 : SKFLASH|
 :  <SELECTOR>|セレクタ番号~
@@ -422,31 +392,31 @@ $3e8(=1000)以上の値が指定可能
  OK
 
 
-**SKINQ [#w11d9d8f]
-周辺の端末を能動的に探索して発見します。発見された端末はEDETECTイベントで通知されます。
+## SKINQ [#w11d9d8f]
+周辺の端末を能動的に探索して発見します。発見された端末はEDETECTイヘ?ントて?通知されます。
 
-**SKPAIR [#n68208c0]
+## SKPAIR [#n68208c0]
 
 :SKPAIR|
-:  <ADDR>|ペアリングを実行する相手ID($0001 – $FFEF、または$FFFF)~
-$FFFFを指定するとワイルドカード
+:  <ADDR>|ヘ?アリンク?を実行する相手ID($0001 ? $FFEF、または$FFFF)~
+$FFFFを指定するとワイルト?カード
 
-**SKUNPAIR [#u11962be]
+## SKUNPAIR [#u11962be]
 
 :SKUNPAIR|
-:  <ADDR>|ペアリングを実行する相手ID($0001 – $FFEF、または$FFFF)
+:  <ADDR>|ヘ?アリンク?を実行する相手ID($0001 ? $FFEF、または$FFFF)
 
-**SKNOW [#pac9c74a]
+## SKNOW [#pac9c74a]
 
  >sknow(enter)
  ECLOCK 3 9 24 700 0
 
 
 *関数 [#p3d60d1c]
-**abs() [#q468dfaf]
+## abs() [#q468dfaf]
 整数の絶対値を計算します。
 
-**sqrt() [#q4681d1f]
+## sqrt() [#q4681d1f]
 整数の平方根を計算します。~
 結果は四捨五入された整数で返されます。
 
@@ -464,7 +434,7 @@ $FFFFを指定するとワイルドカード
  READY
  >
 
-**rnd() [#f5eff6dd]
+## rnd() [#f5eff6dd]
 指定値未満の乱数値を返します。
 
  >? rnd(65535)
@@ -481,10 +451,10 @@ $FFFFを指定するとワイルドカード
  READY
  >
 
-**sgn() [#c8e2a42b]
+## sgn() [#c8e2a42b]
 整数の符号を返します。
 
-**tab() [#td867d79]
+## tab() [#td867d79]
 TAB文字を印字します。引数が必ず必要ですが使っていません。
 
  >? tab(1);";"
@@ -496,10 +466,10 @@ TAB文字を印字します。引数が必ず必要ですが使っていませ�
  
  READY
  >
-**strcmp() [#p5dcdb31]
+## strcmp() [#p5dcdb31]
 二つの文字列を比べます。
 
-**strind() [#xba017af]
+## strind() [#xba017af]
 文字列の指定バイト目の値を参照します。
 
  >a$="abcdefghijklmn"
@@ -515,10 +485,10 @@ TAB文字を印字します。引数が必ず必要ですが使っていませ�
  READY
  >
 
-**strlen() [#s3facda2]
+## strlen() [#s3facda2]
 文字列の長さを返します。
 
-**chr$() [#g2ca6762]
+## chr$() [#g2ca6762]
 数値の文字を印字します。PRINT文でのみ使用可能です。
 
  >? chr$(105)
@@ -531,13 +501,13 @@ TAB文字を印字します。引数が必ず必要ですが使っていませ�
  READY
  >
 
-**hex() [#v9f9f6b8]
+## hex() [#v9f9f6b8]
 数値を16進数の8桁で印字します。PRINT文でのみ使用可能です。
 
-**hex2() [#w4ef4d0e]
+## hex2() [#w4ef4d0e]
 数値を16進数の2桁で印字します。PRINT文でのみ使用可能です。
 
-**hex4() [#s8ad8da0]
+## hex4() [#s8ad8da0]
 数値を16進数の4桁で印字します。PRINT文でのみ使用可能です。
 
  >? hex($12345678)
@@ -555,7 +525,7 @@ TAB文字を印字します。引数が必ず必要ですが使っていませ�
  >
 
 *組み込み変数 [#h91991a0]
-**仮想レジスタ[#f2797656]
+## 仮想レジスタ[#f2797656]
 SKBasicプログラム内から仮想レジスタの設定と参照が可能です。~
 自端末IDの設定と参照の例：
 
@@ -566,10 +536,10 @@ SKBasicプログラム内から仮想レジスタの設定と参照が可能で�
  >print S01
  1
 
-**timer [#s231dacf]
+## timer [#s231dacf]
 :timer|分解能10msのダウンカウンタ
 
-**rxdata [#da5e4fae]
+## rxdata [#da5e4fae]
 :erxorigin|受信したデータの送信元ID
 :erxdst|受信したデータの宛先ID
 :erxmsgid|受信したデータの識別番号
@@ -578,24 +548,24 @@ SKBasicプログラム内から仮想レジスタの設定と参照が可能で�
 :erxlen|受信データ長
 :erxdata$|受信データ~
 組み込み変数は数値変数のみという制限があるため、組み込み変数ではなくプログラム変数として実装しています。
-**ack [#pbf232ab]
+## ack [#pbf232ab]
 :eackstatus|1=Ackの受信に成功~
 0=Ack待ちタイムアウト発生
 :eackdst|Ackの宛先ID
 :eackmsgid|Ack識別子
 
 *定数 [#g067675b]
-**10進数 [#m4b2b604]
+## 10進数 [#m4b2b604]
 10
-**16進数 [#a6a0a892]
+## 16進数 [#a6a0a892]
 $10
-**文字列 [#mbc0da40]
+## 文字列 [#mbc0da40]
 "skbasic"
-**16進データ [#x787666c]
+## 16進データ [#x787666c]
 $"023456789abcdef"
 
 *サンプルコード [#n6abdd85]
-**for next, data, read, restore [#n5937075]
+## for next, data, read, restore [#n5937075]
  >list
  
  10 data 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
@@ -621,7 +591,7 @@ $"023456789abcdef"
  
  >
 
-**print, hex(), hex2, hex4(), gosub, label [#sa56f83d]
+## print, hex(), hex2, hex4(), gosub, label [#sa56f83d]
  >list
  
  2100 c = 1 : gosub "print_hex"
@@ -645,7 +615,7 @@ $"023456789abcdef"
  c = -2147483648  HEX() = 80000000  HEX4() = 0000  HEX2() = 00
  c = 305419896  HEX() = 12345678  HEX4() = 5678  HEX2() = 78
 
-**on RXDATA, on ACK, SKSEND, wait [#e0e8c357]
+## on RXDATA, on ACK, SKSEND, wait [#e0e8c357]
 自端末IDを0x0002として、ID=0x0001に対してAck要求付きユニキャストを20回送信します。0x0001からAckが戻ると、ACKハンドラにより9100行以降が実行されます。
 
  1000 on RXDATA gosub 9000
@@ -665,7 +635,7 @@ $"023456789abcdef"
  9110 print "ACK ";eackstatus;" ";hex4(eackmsgid)
  9290 return
 
-**30秒毎にSKSENDをAck要求ありで送信、待機中はスリープ [#h8c8fb16]
+## 30秒毎にSKSENDをAck要求ありで送信、待機中はスリープ [#h8c8fb16]
 
  100 label "start"
  110 on ACK gosub 2000
@@ -686,7 +656,7 @@ $"023456789abcdef"
  2020 eventack = 1
  2030 return
 
-**基本コマンドを網羅したテストコード [#d286e448]
+## 基本コマンドを網羅したテストコード [#d286e448]
  110 '  Test of KLBasic functions and operators
  120 '
  1020 dim arr(10)
