@@ -175,9 +175,9 @@ restore文実行後は必ずdata文の先頭から読み込むのでプログラ
  9000 return
 ```
 
-## if then else
+## if then
 条件分岐をします。
-* if 条件式 then 行番号 else 行番号
+* if 条件式 then 行番号
 * if 条件式 then 命令文
 ```
  >list
