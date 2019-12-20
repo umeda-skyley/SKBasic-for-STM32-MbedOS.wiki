@@ -564,6 +564,7 @@ $"023456789abcdef"
 8160 return
 ```
 ## 基本コマンドを網羅したテストコード
+````
  110 '  Test of KLBasic functions and operators
  120 '
  1020 dim arr(10)
@@ -667,3 +668,4 @@ $"023456789abcdef"
  9320 label "print_hex"
  9350 print "c = ";c; " HEX() = "; hex(c); " HEX4() = "; hex4(c); " HEX2() = "; hex2(c)
  9360 return
+````
